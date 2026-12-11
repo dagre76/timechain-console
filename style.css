@@ -178,3 +178,15 @@ footer { max-width: 1180px; margin: 0 auto; padding: 10px 20px 40px; color: var(
     .tcx-bar { padding: 10px 12px; gap: 10px; }
     .tcx-status { margin-left: 0; order: 3; width: 100%; }
 }
+
+/* Timechain Console: explanations */
+.tc-q { display: inline-grid; place-items: center; width: 17px; height: 17px; margin-left: 4px; border-radius: 50%; border: 1px solid rgba(0, 240, 255, 0.55); background: rgba(0, 240, 255, 0.08); color: var(--accent-cyan); font: 600 10px/1 var(--font-title); cursor: help; vertical-align: 2px; text-transform: none; letter-spacing: 0; padding: 0; transition: var(--transition-fast); }
+.tc-q:hover, .tc-q:focus-visible { background: var(--accent-cyan); color: #04121a; outline: none; }
+.tc-tooltip { position: fixed; z-index: 1000; padding: 12px 14px; border-radius: 8px; background: #0d141d; border: 1px solid rgba(0, 240, 255, 0.45); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); color: var(--text-silver); font: 400 0.86rem/1.55 var(--font-body); letter-spacing: 0; text-transform: none; pointer-events: none; }
+.tc-tooltip[hidden] { display: none; }
+.tc-legend-line { display: flex; align-items: center; gap: 16px; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--text-gray); margin-bottom: 4px; }
+.tc-legend-line .lg-pend { color: var(--btc); }
+.tc-legend-line .lg-conf { color: var(--accent-cyan); }
+.tc-seg .tc-q { align-self: center; }
+.tc-ots-hint { margin: -4px 0 12px; }
+.tcx-status { cursor: help; }

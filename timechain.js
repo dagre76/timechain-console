@@ -103,6 +103,135 @@
         stop: 'Stop', start: 'Start mining', expected: z => `Expected attempts on average: ${nf(16 ** z)}`
     };
 
+
+    // ===================================================================
+    // 0. Explanations shown on hover, focus or tap ("?" buttons and tabs)
+    // ===================================================================
+    const TIPS = it ? {
+        tab_rete: 'Lo stato della rete Bitcoin in questo momento: quanti blocchi esistono, quanta potenza di calcolo la protegge, quante transazioni aspettano di essere confermate.',
+        tab_blocchi: 'Gli ultimi blocchi della timechain e quelli in preparazione. Cliccando un blocco, il tuo browser ne ricalcola l\'impronta e verifica che sia autentico.',
+        tab_crypto: 'La crittografia che rende Bitcoin sicuro: impronte digitali (hash), chiavi private e pubbliche, firme digitali. Tutto calcolato nel tuo browser.',
+        tab_mining: 'Simula il lavoro dei miner: cercare per tentativi il numero (nonce) che rende valido un blocco.',
+        tab_sigillo: 'Marca temporale dei documenti: dimostra che un file esisteva in una certa data, registrandone l\'impronta nella timechain di Bitcoin.',
+        tab_guida: 'Come funziona la timechain, con un disegno e una spiegazione passo passo.',
+        status: 'Indica se l\'app è collegata alla rete Bitcoin. Mainnet è la rete principale, quella reale; il numero è l\'ultimo blocco ricevuto.',
+        connect: 'Scarica i dati pubblici della rete dal servizio mempool.space e li aggiorna ogni minuto. Prima del clic l\'app non contatta nessun servizio esterno.',
+        timechain: 'Timechain è il nome che Satoshi Nakamoto dava a quella che oggi tutti chiamano blockchain: un registro pubblico fatto di blocchi in ordine di tempo, ognuno legato al precedente dalla sua impronta crittografica. Cambiare un dato del passato renderebbe invalidi tutti i blocchi successivi.',
+        st_height: 'Quanti blocchi sono stati aggiunti alla catena dal primo, il 3 gennaio 2009. Cresce di uno circa ogni dieci minuti.',
+        st_hashrate: 'Quanti tentativi di hash al secondo fa l\'intera rete dei miner. 1 EH/s (exahash) = un miliardo di miliardi di hash al secondo. Più è alta, più costerebbe attaccare la rete.',
+        st_avg: 'Il tempo medio tra gli ultimi blocchi. Il protocollo punta a 10 minuti e corregge la difficoltà per restarci vicino.',
+        st_diff: 'Quanto è difficile trovare un blocco valido. Si ricalcola automaticamente ogni 2016 blocchi (circa due settimane).',
+        st_mempool: 'La sala d\'attesa: transazioni già inviate ma non ancora incluse in un blocco.',
+        st_fees: 'Quanto offrire, in satoshi per byte virtuale, per entrare con buona probabilità nel prossimo blocco. 1 satoshi = 0,00000001 BTC.',
+        st_halving: 'Ogni 210.000 blocchi (circa quattro anni) la ricompensa dei miner si dimezza. È il meccanismo che limita i bitcoin a 21 milioni.',
+        st_supply: 'I bitcoin creati finora come ricompensa ai miner, sul massimo di 21 milioni che non potrà mai essere superato.',
+        st_reward: 'I bitcoin nuovi che il miner riceve per ogni blocco trovato, oltre alle commissioni delle transazioni.',
+        st_nodes: 'Computer che conservano una copia completa della timechain e verificano ogni regola da soli. Nessuno di loro comanda gli altri: è questa la decentralizzazione.',
+        st_ln: 'Lightning è una rete costruita sopra Bitcoin per pagamenti istantanei: i canali si aprono e si chiudono sulla timechain, i pagamenti intermedi avvengono fuori.',
+        pools: 'I miner si riuniscono in gruppi (pool) per avere ricompense più regolari. Qui la quota di blocchi trovati da ciascun gruppo nell\'ultima settimana.',
+        chain: 'A sinistra, in arancione, i blocchi in formazione: le transazioni in attesa, ordinate per commissione. A destra, in azzurro, i blocchi confermati. Il riempimento del cubo indica quanto è pieno il blocco.',
+        f_version: 'Versione del blocco; alcuni bit servono ai miner per segnalare il sostegno agli aggiornamenti del protocollo.',
+        f_prev: 'L\'impronta del blocco precedente: è il gancio che lega i blocchi in una catena.',
+        f_merkle: 'Un\'unica impronta che riassume tutte le transazioni del blocco, calcolata combinandole a coppie come in un albero (albero di Merkle).',
+        f_time: 'Data e ora dichiarate dal miner. La rete accetta solo valori plausibili rispetto ai blocchi precedenti.',
+        f_bits: 'La soglia di difficoltà in forma compatta: l\'impronta del blocco deve essere un numero più piccolo di questo.',
+        f_nonce: 'Il numero che il miner ha cambiato miliardi di volte finché l\'impronta del blocco non è risultata sotto la soglia.',
+        coinbase: 'La prima transazione di ogni blocco, con cui il miner incassa la ricompensa. Contiene anche un breve spazio di testo libero.',
+        hash: 'Un hash è un\'impronta digitale di lunghezza fissa: sempre uguale per lo stesso dato, completamente diversa se il dato cambia anche di una lettera, impossibile da invertire.',
+        keys: 'La chiave privata è un segreto che solo il proprietario conosce; la chiave pubblica si ricava da questa e può essere mostrata a tutti. Firmi con la privata, chiunque verifica con la pubblica.',
+        k_priv: 'Il segreto che dà il controllo dei fondi: un numero casuale di 256 bit. Chi lo conosce può firmare al posto tuo.',
+        k_wif: 'La stessa chiave privata in un formato con controllo degli errori di battitura, usato dai wallet per importarla.',
+        k_pub: 'Ricavata dalla chiave privata con una moltiplicazione sulla curva ellittica secp256k1. Tornare indietro è praticamente impossibile.',
+        k_h160: 'Un\'impronta corta della chiave pubblica (SHA-256 e poi RIPEMD-160), da cui nasce l\'indirizzo.',
+        k_addr: 'Indirizzo SegWit (formato bech32) dove ricevere bitcoin. Inizia con tb1q perché è un indirizzo di test.',
+        k_xonly: 'Con Taproot la chiave pubblica si scrive con la sola coordinata x del punto: 32 byte invece di 33.',
+        k_tweak: 'La chiave Taproot finale: la chiave pubblica "ritoccata" in modo da poter nascondere, se servono, condizioni di spesa alternative.',
+        k_p2tr: 'Indirizzo Taproot (formato bech32m), il tipo più moderno. Inizia con tb1p perché è un indirizzo di test.',
+        alg: 'Due algoritmi di firma: ECDSA, usato da Bitcoin dal 2009, e Schnorr, arrivato con Taproot nel 2021: più semplice da dimostrare sicuro, più compatto e combinabile tra più firmatari.',
+        sign: 'La firma dimostra che chi possiede la chiave privata ha approvato esattamente questo messaggio. Cambia una lettera e la verifica fallisce.',
+        mine: 'Il mining è una gara di tentativi: si cambia il nonce finché l\'impronta del blocco non comincia con abbastanza zeri. Non si può prevedere, solo provare.',
+        seal: 'Il browser calcola l\'impronta del documento e la fa registrare in un blocco Bitcoin tramite i calendari pubblici OpenTimestamps. Il documento resta sul tuo computer.',
+        verify: 'Con il documento e la ricevuta .ots l\'app rifà i calcoli dall\'impronta del file fino al blocco Bitcoin che la contiene, e controlla quel blocco sulla rete.',
+        ots: 'La ricevuta OpenTimestamps: contiene i passaggi matematici che collegano l\'impronta del tuo file a un blocco Bitcoin. Va conservata insieme al file.'
+    } : {
+        tab_rete: 'The state of the Bitcoin network right now: how many blocks exist, how much computing power protects it, how many transactions are waiting to be confirmed.',
+        tab_blocchi: 'The latest blocks of the timechain and those being assembled. Click a block and your browser recomputes its fingerprint to check that it is authentic.',
+        tab_crypto: 'The cryptography that makes Bitcoin secure: digital fingerprints (hashes), private and public keys, digital signatures. All computed in your browser.',
+        tab_mining: 'Simulates the miners\' work: searching by trial and error for the number (nonce) that makes a block valid.',
+        tab_sigillo: 'Document timestamping: proves that a file existed on a given date by recording its fingerprint in the Bitcoin timechain.',
+        tab_guida: 'How the timechain works, with a drawing and a step-by-step explanation.',
+        status: 'Shows whether the app is connected to the Bitcoin network. Mainnet is the main, real network; the number is the latest block received.',
+        connect: 'Downloads the public network data from mempool.space and refreshes them every minute. Before the click the app contacts no outside service.',
+        timechain: 'Timechain is the name Satoshi Nakamoto gave to what everyone now calls the blockchain: a public ledger of blocks in time order, each tied to the previous one by its cryptographic fingerprint. Changing past data would invalidate every block that followed.',
+        st_height: 'How many blocks have been added to the chain since the first one, on 3 January 2009. It grows by one roughly every ten minutes.',
+        st_hashrate: 'How many hash attempts per second the whole mining network makes. 1 EH/s (exahash) = a billion billion hashes per second. The higher it is, the costlier an attack would be.',
+        st_avg: 'The average time between the latest blocks. The protocol targets 10 minutes and adjusts the difficulty to stay close to it.',
+        st_diff: 'How hard it is to find a valid block. It is recalculated automatically every 2016 blocks (about two weeks).',
+        st_mempool: 'The waiting room: transactions already sent but not yet included in a block.',
+        st_fees: 'How much to offer, in satoshi per virtual byte, to get into the next block with good probability. 1 satoshi = 0.00000001 BTC.',
+        st_halving: 'Every 210,000 blocks (about four years) the miners\' reward halves. That is the mechanism that caps bitcoin at 21 million.',
+        st_supply: 'The bitcoin created so far as miner rewards, out of the 21 million maximum that can never be exceeded.',
+        st_reward: 'The new bitcoin a miner receives for each block found, on top of transaction fees.',
+        st_nodes: 'Computers that keep a full copy of the timechain and check every rule by themselves. None of them commands the others: that is decentralisation.',
+        st_ln: 'Lightning is a network built on top of Bitcoin for instant payments: channels open and close on the timechain, the payments in between happen off-chain.',
+        pools: 'Miners join groups (pools) to receive more regular rewards. Here is each group\'s share of the blocks found in the last week.',
+        chain: 'On the left, in orange, blocks being assembled: waiting transactions sorted by fee. On the right, in blue, confirmed blocks. The fill of each cube shows how full the block is.',
+        f_version: 'Block version; some bits let miners signal support for protocol upgrades.',
+        f_prev: 'The fingerprint of the previous block: the hook that ties blocks into a chain.',
+        f_merkle: 'A single fingerprint summarising all the block\'s transactions, computed by combining them in pairs like a tree (Merkle tree).',
+        f_time: 'Date and time declared by the miner. The network only accepts values that are plausible compared with previous blocks.',
+        f_bits: 'The difficulty threshold in compact form: the block\'s fingerprint must be a number smaller than this.',
+        f_nonce: 'The number the miner changed billions of times until the block\'s fingerprint fell below the threshold.',
+        coinbase: 'The first transaction in every block, through which the miner collects the reward. It also holds a short free-text field.',
+        hash: 'A hash is a fixed-length digital fingerprint: always the same for the same data, completely different if the data changes by a single letter, impossible to reverse.',
+        keys: 'The private key is a secret only the owner knows; the public key is derived from it and can be shown to everyone. You sign with the private one, anyone verifies with the public one.',
+        k_priv: 'The secret that controls the funds: a random 256-bit number. Whoever knows it can sign in your place.',
+        k_wif: 'The same private key in a format with typo detection, used by wallets to import it.',
+        k_pub: 'Derived from the private key by a multiplication on the secp256k1 elliptic curve. Going back is practically impossible.',
+        k_h160: 'A short fingerprint of the public key (SHA-256 then RIPEMD-160), from which the address is made.',
+        k_addr: 'SegWit address (bech32 format) for receiving bitcoin. It starts with tb1q because it is a test address.',
+        k_xonly: 'With Taproot the public key is written with only the x coordinate of the point: 32 bytes instead of 33.',
+        k_tweak: 'The final Taproot key: the public key "tweaked" so that alternative spending conditions can be hidden inside it if needed.',
+        k_p2tr: 'Taproot address (bech32m format), the most modern type. It starts with tb1p because it is a test address.',
+        alg: 'Two signature algorithms: ECDSA, used by Bitcoin since 2009, and Schnorr, which arrived with Taproot in 2021: simpler to prove secure, more compact and combinable across several signers.',
+        sign: 'The signature proves that whoever holds the private key approved exactly this message. Change one letter and verification fails.',
+        mine: 'Mining is a contest of attempts: you change the nonce until the block\'s fingerprint starts with enough zeros. It cannot be predicted, only tried.',
+        seal: 'The browser computes the document\'s fingerprint and has it recorded in a Bitcoin block through the public OpenTimestamps calendars. The document stays on your computer.',
+        verify: 'With the document and the .ots receipt the app redoes the calculations from the file\'s fingerprint up to the Bitcoin block that contains it, and checks that block on the network.',
+        ots: 'The OpenTimestamps receipt: it holds the mathematical steps linking your file\'s fingerprint to a Bitcoin block. Keep it together with the file.'
+    };
+    const q = (k) => `<button type="button" class="tc-q" data-tip="${k}" aria-label="${it ? 'Spiegazione' : 'Explanation'}">?</button>`;
+    const tipBox = document.createElement('div');
+    tipBox.id = 'tc-tooltip'; tipBox.className = 'tc-tooltip'; tipBox.setAttribute('role', 'tooltip'); tipBox.hidden = true;
+    document.body.appendChild(tipBox);
+    let tipFor = null, tipTimer = 0, tipAt = 0;
+    function showTip(el) {
+        const text = TIPS[el.dataset.tip]; if (!text) return;
+        if (tipFor !== el) tipAt = Date.now();
+        tipFor = el; tipBox.textContent = text; tipBox.hidden = false;
+        el.setAttribute('aria-describedby', 'tc-tooltip');
+        const r = el.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 24);
+        tipBox.style.width = w + 'px';
+        let x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), window.innerWidth - w - 12);
+        let y = r.bottom + 10;
+        if (y + tipBox.offsetHeight > window.innerHeight - 8) y = r.top - tipBox.offsetHeight - 10;
+        tipBox.style.left = x + 'px'; tipBox.style.top = Math.max(8, y) + 'px';
+    }
+    function hideTip() { clearTimeout(tipTimer); if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; tipBox.hidden = true; }
+    // Hover only for a real mouse; on touch screens the "?" works with a tap
+    root.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.target.closest('[data-tip]'); if (!el || el === tipFor) return;
+        clearTimeout(tipTimer); tipTimer = setTimeout(() => showTip(el), el.classList.contains('tcx-tab') ? 450 : 120);
+    });
+    root.addEventListener('pointerout', (e) => { if (e.pointerType !== 'mouse') return; const el = e.target.closest('[data-tip]'); if (el && !el.contains(e.relatedTarget)) hideTip(); });
+    root.addEventListener('focusin', (e) => { const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
+    root.addEventListener('focusout', hideTip);
+    root.addEventListener('click', (e) => { const el = e.target.closest('.tc-q'); if (!el) return; e.preventDefault(); e.stopPropagation(); if (tipFor === el && Date.now() - tipAt > 400) hideTip(); else showTip(el); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+    document.addEventListener('click', (e) => { if (tipFor && !e.target.closest('.tc-q')) hideTip(); });
+    window.addEventListener('scroll', hideTip, { passive: true });
+
     const net = { hashrate: 0, difficulty: 0 };
 
     // ===================================================================
@@ -117,8 +246,8 @@
         return s;
     }
 
-    function stat(label, value, sub, cls = '') {
-        return `<div class="tc-stat ${cls}"><span class="tc-stat-label">${label}</span><span class="tc-stat-value">${value}</span><span class="tc-stat-sub">${sub}</span></div>`;
+    function stat(label, value, sub, cls = '', tip = '') {
+        return `<div class="tc-stat ${cls}"><span class="tc-stat-label">${label}${tip ? ' ' + q(tip) : ''}</span><span class="tc-stat-value">${value}</span><span class="tc-stat-sub">${sub}</span></div>`;
     }
 
     async function loadNetwork() {
@@ -135,17 +264,17 @@
         const subsidy = 50 / 2 ** Math.floor(h / 210000), supply = supplyAt(h);
         const lnDate = ln ? new Date(ln.latest.added).toLocaleDateString(it ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
         $('tc-stats').innerHTML = [
-            stat(L.height, nf(h), L.heightSub, 'big'),
-            stat(L.hashrate, nf(hr.currentHashrate / 1e18, 0) + ' EH/s', L.hashrateSub, 'big'),
-            stat(L.avg, nf((blocks[0].timestamp - blocks[blocks.length - 1].timestamp) / 60 / (blocks.length - 1), 1) + ' ' + L.min, L.avgSub),
-            stat(L.difficulty, nf(hr.currentDifficulty / 1e12, 1) + ' T', L.difficultySub(nf(diff.remainingBlocks)) + ' · ' + L.diffChange(diff.difficultyChange)),
-            stat(L.mempool, nf(mp.count), L.mempoolSub(mp.vsize / 1e6)),
-            stat(L.fees, nf(fees.fastestFee), L.feesSub),
-            stat(L.halving, nf(nextHalving), L.halvingSub(left, whenTxt)),
-            stat(L.supply, nf(supply, 0) + ' BTC', L.supplySub(supply / 210000)),
-            stat(L.reward, nf(subsidy, 3) + ' BTC', L.rewardSub),
-            stat(L.nodes, '≈ ' + nf(23500), L.nodesSub),
-            ln ? stat(L.ln, nf(ln.latest.node_count), L.lnSub(ln.latest.channel_count, ln.latest.total_capacity / 1e8, lnDate)) : ''
+            stat(L.height, nf(h), L.heightSub, 'big', 'st_height'),
+            stat(L.hashrate, nf(hr.currentHashrate / 1e18, 0) + ' EH/s', L.hashrateSub, 'big', 'st_hashrate'),
+            stat(L.avg, nf((blocks[0].timestamp - blocks[blocks.length - 1].timestamp) / 60 / (blocks.length - 1), 1) + ' ' + L.min, L.avgSub, '', 'st_avg'),
+            stat(L.difficulty, nf(hr.currentDifficulty / 1e12, 1) + ' T', L.difficultySub(nf(diff.remainingBlocks)) + ' · ' + L.diffChange(diff.difficultyChange), '', 'st_diff'),
+            stat(L.mempool, nf(mp.count), L.mempoolSub(mp.vsize / 1e6), '', 'st_mempool'),
+            stat(L.fees, nf(fees.fastestFee), L.feesSub, '', 'st_fees'),
+            stat(L.halving, nf(nextHalving), L.halvingSub(left, whenTxt), '', 'st_halving'),
+            stat(L.supply, nf(supply, 0) + ' BTC', L.supplySub(supply / 210000), '', 'st_supply'),
+            stat(L.reward, nf(subsidy, 3) + ' BTC', L.rewardSub, '', 'st_reward'),
+            stat(L.nodes, '≈ ' + nf(23500), L.nodesSub, '', 'st_nodes'),
+            ln ? stat(L.ln, nf(ln.latest.node_count), L.lnSub(ln.latest.channel_count, ln.latest.total_capacity / 1e8, lnDate), '', 'st_ln') : ''
         ].join('');
         renderChain();
         if (pools) renderPools(pools.pools);
@@ -190,7 +319,7 @@
             const d = `M${p(a0, R)} A${R},${R} 0 ${large} 1 ${p(a1, R)} L${p(a1, r)} A${r},${r} 0 ${large} 0 ${p(a0, r)} Z`;
             a0 = a1; return `<path d="${d}" fill="${colors[i]}"/>`;
         }).join('');
-        $('tc-pools').innerHTML = `<h3 class="tc-h3">${L.pools}</h3><div class="tc-pools-row"><svg viewBox="0 0 180 180" class="tc-donut" role="img" aria-label="${esc(L.pools)}">${arcs}<text x="90" y="86" text-anchor="middle" class="tc-donut-n">${nf(total)}</text><text x="90" y="104" text-anchor="middle" class="tc-donut-l">${it ? 'blocchi' : 'blocks'}</text></svg>
+        $('tc-pools').innerHTML = `<h3 class="tc-h3">${L.pools} ${q('pools')}</h3><div class="tc-pools-row"><svg viewBox="0 0 180 180" class="tc-donut" role="img" aria-label="${esc(L.pools)}">${arcs}<text x="90" y="86" text-anchor="middle" class="tc-donut-n">${nf(total)}</text><text x="90" y="104" text-anchor="middle" class="tc-donut-l">${it ? 'blocchi' : 'blocks'}</text></svg>
             <ul class="tc-legend">${items.map(([n, v], i) => `<li><span style="background:${colors[i]}"></span>${esc(n)}<b>${nf(100 * v / total, 1)}%</b></li>`).join('')}</ul></div>`;
     }
 
@@ -208,7 +337,7 @@
                 new Date(parseInt(le(hdr.slice(136, 144)), 16) * 1000).toLocaleString(it ? 'it-IT' : 'en-GB'),
                 '0x' + le(hdr.slice(144, 152)), nf(parseInt(le(hdr.slice(152, 160)), 16))
             ];
-            headerHtml += '<dl class="tc-fields">' + vals.map((v, i) => `<div><dt><span class="sw f${i}"></span>${L.an.fields[i]}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
+            headerHtml += '<dl class="tc-fields">' + vals.map((v, i) => `<div><dt><span class="sw f${i}"></span>${L.an.fields[i]} ${q(['f_version', 'f_prev', 'f_merkle', 'f_time', 'f_bits', 'f_nonce'][i])}</dt><dd>${esc(v)}</dd></div>`).join('') + '</dl>';
             const t0 = performance.now(); const hh = T.hex(T.sha256d(T.fromHex(hdr)).reverse()); const ms = performance.now() - t0;
             const z = hh.match(/^0*/)[0].length;
             check = `<p>${L.an.verify(ms)}</p><p class="tc-hash"><span class="z">${hh.slice(0, z)}</span>${hh.slice(z)}</p>
@@ -231,7 +360,7 @@
               </div>
               <div class="tc-an-col">
                 ${x.pool ? `<p class="tc-pool">${esc(L.an.minerBy(x.pool.name))}</p>` : ''}
-                ${msg ? `<h4>${L.an.miner}</h4><p class="tc-coinbase">${esc(msg)}</p>` : ''}
+                ${msg ? `<h4>${L.an.miner} ${q('coinbase')}</h4><p class="tc-coinbase">${esc(msg)}</p>` : ''}
                 <p>${L.an.merkle(b.tx_count, depth)}</p>
                 <p>${L.an.money(sub, fees, reward ? 100 * fees / reward : 0)}</p>
                 <p>${L.an.size(b.size / 1e6, b.weight / 40000)}</p>
@@ -313,14 +442,14 @@
     // 3. Keys and signatures
     // ===================================================================
     let key = null, Q = null, sig = null, signedMsg = '';
-    function row(step, label, value) { return `<li><span class="tc-step">${step}</span><span class="tc-k-label">${label}</span><code>${value}</code></li>`; }
+    function row(step, label, value, tip) { return `<li><span class="tc-step">${step}</span><span class="tc-k-label">${label} ${tip ? q(tip) : ''}</span><code>${value}</code></li>`; }
     $('tc-key-gen').addEventListener('click', () => {
         key = T.randomKey(); Q = T.mul(key);
         const pub = T.compress(Q), h160 = T.ripemd160(T.sha256(pub)), addr = T.segwitAddress('tb', 0, h160);
         const xo = T.xonly(Q), tw = T.taprootTweak(xo);
-        $('tc-key-out').innerHTML = row('01', L.keySteps[0], T.hex(T.toBytes(key))) + row('', L.wif, T.wifTestnet(key)) +
-            row('02', L.keySteps[1], T.hex(pub)) + row('03', L.keySteps[2], T.hex(h160)) + row('04', L.keySteps[3], addr) +
-            row('05', L.xonly, T.hex(xo)) + row('06', L.tweak, T.hex(tw)) + row('07', L.p2tr, T.segwitAddressM('tb', 1, tw));
+        $('tc-key-out').innerHTML = row('01', L.keySteps[0], T.hex(T.toBytes(key)), 'k_priv') + row('', L.wif, T.wifTestnet(key), 'k_wif') +
+            row('02', L.keySteps[1], T.hex(pub), 'k_pub') + row('03', L.keySteps[2], T.hex(h160), 'k_h160') + row('04', L.keySteps[3], addr, 'k_addr') +
+            row('05', L.xonly, T.hex(xo), 'k_xonly') + row('06', L.tweak, T.hex(tw), 'k_tweak') + row('07', L.p2tr, T.segwitAddressM('tb', 1, tw), 'k_p2tr');
         sig = null; $('tc-sig-out').innerHTML = ''; $('tc-sign').disabled = false;
     });
     const alg = () => (document.querySelector('input[name="tc-alg"]:checked') || {}).value || 'schnorr';
