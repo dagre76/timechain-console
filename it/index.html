@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timechain Console</title>
+<meta name="description" content="Esploratore della rete Bitcoin, verifica crittografica dei blocchi, chiavi e firme Taproot, sigillo notarile digitale dei documenti. Open source, gira interamente nel tuo browser.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <header class="top"><div><h1>Timechain Console</h1><p>Esploratore della rete Bitcoin, verifica crittografica dei blocchi, chiavi e firme Taproot, sigillo notarile digitale dei documenti. Open source, gira interamente nel tuo browser.</p></div><nav><a href="../">English</a></nav></header>
+  <div class="tcx" id="tc-lab">
+            <div class="tcx-bar">
+                <span class="tcx-brand"><span class="tcx-logo" aria-hidden="true">₿</span><span class="font-title">Timechain Console</span><span class="tcx-ver font-tech">v1.1</span></span>
+                <span class="tcx-status font-tech"><span class="tcx-dot"></span><span id="tc-status">Non collegato</span></span>
+                <button type="button" class="tcx-connect font-tech tc-connect-btn">Collega</button>
+            </div>
+            <div class="tcx-tabs" role="tablist" aria-label="Timechain Console"><button type="button" role="tab" id="tct-rete" aria-controls="tcp-rete" aria-selected="true" class="tcx-tab" data-tab="rete">Rete</button><button type="button" role="tab" id="tct-blocchi" aria-controls="tcp-blocchi" aria-selected="false" class="tcx-tab" data-tab="blocchi">Blocchi</button><button type="button" role="tab" id="tct-crypto" aria-controls="tcp-crypto" aria-selected="false" class="tcx-tab" data-tab="crypto">Crittografia</button><button type="button" role="tab" id="tct-mining" aria-controls="tcp-mining" aria-selected="false" class="tcx-tab" data-tab="mining">Mining</button><button type="button" role="tab" id="tct-sigillo" aria-controls="tcp-sigillo" aria-selected="false" class="tcx-tab" data-tab="sigillo">Sigillo</button><button type="button" role="tab" id="tct-guida" aria-controls="tcp-guida" aria-selected="false" class="tcx-tab" data-tab="guida">Guida</button></div>
+            <div class="tcx-body"><section class="tcx-panel" id="tcp-rete" role="tabpanel" aria-labelledby="tct-rete"><p class="tcx-lead">Gli ultimi blocchi confermati, quelli in formazione nella mempool, la potenza di calcolo e chi la esprime. Clicca su un blocco per analizzarlo: il tuo browser ne ricalcola l'hash e verifica che sia autentico.</p><div class="tc-offline tc-connect card-glow"><p>Collegati alla rete per vedere i dati in diretta.</p><button type="button" class="hero-btn font-tech tc-connect-btn">Collegati alla rete Bitcoin</button><p class="tc-note">I dati arrivano da mempool.space, un servizio pubblico: collegandoti, il tuo browser lo contatta direttamente (vedi l'informativa privacy).</p></div>
+            <div class="tc-live"><div id="tc-stats" class="tc-stats"></div><div id="tc-pools" class="tc-pools card-glow"></div></div>
+            <div class="faq tc-explain"><details class="faq-item"><summary class="font-title">Perché un blocco ogni dieci minuti?</summary><p>Ogni 2016 blocchi, circa due settimane, la rete ricalcola la difficoltà: se i blocchi sono arrivati troppo in fretta la soglia diventa più severa, se troppo lentamente più facile. Così il ritmo resta intorno ai dieci minuti qualunque sia la potenza di calcolo.</p></details><details class="faq-item"><summary class="font-title">Mempool e commissioni</summary><p>Le transazioni in attesa formano la mempool. Lo spazio in un blocco è limitato (4 milioni di unità di peso), quindi i miner scelgono quelle che pagano di più per byte: la commissione è un'asta per lo spazio.</p></details><details class="faq-item"><summary class="font-title">Halving e offerta</summary><p>La ricompensa per blocco si dimezza ogni 210.000 blocchi, circa quattro anni: 50, 25, 12,5, 6,25 e oggi 3,125 BTC. Per questo i bitcoin non supereranno mai i 21 milioni.</p></details><details class="faq-item"><summary class="font-title">Nodi</summary><p>Un nodo completo scarica e verifica da solo ogni blocco dal 2009 e applica le regole. Non serve fidarsi di nessuno: è questo che rende la rete decentralizzata. Il conteggio dei nodi raggiungibili è di Bitnodes; molti altri non accettano connessioni in ingresso e non sono contati.</p></details></div></section><section class="tcx-panel" id="tcp-blocchi" role="tabpanel" aria-labelledby="tct-blocchi" hidden><div class="tc-offline tc-connect card-glow"><p>Collegati alla rete per vedere i dati in diretta.</p><button type="button" class="hero-btn font-tech tc-connect-btn">Collegati alla rete Bitcoin</button><p class="tc-note">I dati arrivano da mempool.space, un servizio pubblico: collegandoti, il tuo browser lo contatta direttamente (vedi l'informativa privacy).</p></div><div class="tc-live"><div class="tc-chain-wrap"><div id="tc-chain" class="tc-chain"></div></div>
+            <div id="tc-block" class="tc-analysis card-glow"></div></div></section><section class="tcx-panel" id="tcp-crypto" role="tabpanel" aria-labelledby="tct-crypto" hidden><div class="tc-card card-glow">
+                <h3 class="tc-h3">L'impronta digitale: SHA-256</h3><p class="tc-sub">Ogni dato ha un'impronta di 256 bit. È sempre la stessa per lo stesso dato, ma basta cambiare una virgola perché cambi circa metà dei bit: è l'effetto valanga, ed è ciò che rende impossibile ritoccare un blocco senza che si veda.</p>
+                <input id="tc-hash-in" class="tc-input" type="text" value="Studio Greco Ingegneria" spellcheck="false" aria-label="SHA-256">
+                <p class="tc-hash" id="tc-hash-out"></p><p id="tc-hash-diff" class="tc-sub"></p>
+            </div>
+            <div class="tc-card card-glow">
+                <h3 class="tc-h3">Chiavi pubbliche e private</h3><p class="tc-sub">La proprietà dei bitcoin è una chiave privata: un numero di 256 bit. Moltiplicandolo per un punto fisso della curva ellittica secp256k1 si ottiene la chiave pubblica, e da questa l'indirizzo. Tornare indietro è impossibile: è il problema del logaritmo discreto.</p>
+                <p class="tc-badge font-tech">⚠ Ambiente didattico: chiavi di test, da non usare mai per fondi reali</p>
+                <button type="button" id="tc-key-gen" class="hero-btn font-tech">Genera una coppia di chiavi</button>
+                <ol id="tc-key-out" class="tc-keys"></ol>
+                <div class="tc-seg" role="radiogroup" aria-label="Algoritmo di firma">
+                    <label><input type="radio" name="tc-alg" value="schnorr" checked> Schnorr · BIP340 (Taproot)</label>
+                    <label><input type="radio" name="tc-alg" value="ecdsa"> ECDSA · secp256k1</label>
+                </div>
+                <label class="tc-label font-tech" for="tc-msg">Messaggio da firmare</label>
+                <input id="tc-msg" class="tc-input" type="text" value="Invio 0,5 BTC ad Alice" spellcheck="false">
+                <button type="button" id="tc-sign" class="hero-btn font-tech" disabled>Firma con la chiave privata</button>
+                <div id="tc-sig-out"></div>
+                <p class="tc-sub">Dopo la firma, prova a cambiare anche una sola lettera del messaggio: la verifica, che usa solo la chiave pubblica, fallisce subito.</p><p class="tc-sub">Bitcoin usa ECDSA dal 2009 e, con Taproot (2021), anche le firme di Schnorr, più compatte e combinabili. Qui il calcolo è scritto per intero in JavaScript, senza librerie, e gira solo nel tuo browser.</p>
+            </div></section><section class="tcx-panel" id="tcp-mining" role="tabpanel" aria-labelledby="tct-mining" hidden><div class="tc-card card-glow">
+                <h3 class="tc-h3">Prova a minare</h3><p class="tc-sub">Il tuo browser cerca un nonce che renda l'hash di un blocco didattico abbastanza piccolo, cioè che cominci con un certo numero di zeri. Ogni zero in più moltiplica per 16 la fatica.</p>
+                <label class="tc-label font-tech" for="tc-mine-z">Zeri richiesti: <output id="tc-mine-z-out">4</output></label>
+                <input id="tc-mine-z" type="range" min="1" max="7" value="4">
+                <p id="tc-mine-exp" class="tc-sub"></p>
+                <button type="button" id="tc-mine-go" class="hero-btn font-tech">Inizia a minare</button>
+                <p id="tc-mine-live" class="tc-mono"></p><p id="tc-mine-res" class="tc-sub" aria-live="polite"></p><p id="tc-mine-cmp"></p>
+            </div></section><section class="tcx-panel" id="tcp-sigillo" role="tabpanel" aria-labelledby="tct-sigillo" hidden><p class="tcx-lead">Dimostra che un documento esisteva in un certo momento, senza affidarlo a nessuno. Il browser calcola l'impronta SHA-256 del file; solo quell'impronta, unita a un numero casuale, viene inviata ai calendari pubblici OpenTimestamps, che la ancorano in un blocco Bitcoin entro qualche ora. Ottieni una ricevuta .ots da conservare accanto al documento: chiunque potrà verificarla, per sempre, senza fidarsi né di questo sito né di altri.</p>
+            <div class="tc-seal-grid">
+              <div class="tc-card card-glow">
+                <h3 class="tc-h3">Sigilla un documento</h3>
+                <label class="tc-drop"><input type="file" id="tc-seal-file"><span>Scegli il documento</span></label>
+                <p id="tc-seal-hash" class="tc-hash"></p>
+                <button type="button" id="tc-seal-go" class="hero-btn font-tech" disabled>Sigilla nella timechain</button>
+                <div id="tc-seal-out" aria-live="polite"></div>
+              </div>
+              <div class="tc-card card-glow">
+                <h3 class="tc-h3">Verifica un sigillo</h3>
+                <label class="tc-drop"><input type="file" id="tc-ver-file"><span>Scegli il documento</span></label>
+                <label class="tc-drop"><input type="file" id="tc-ver-ots" accept=".ots"><span>Scegli la ricevuta .ots</span></label>
+                <button type="button" id="tc-ver-go" class="hero-btn font-tech" disabled>Verifica</button>
+                <div id="tc-ver-out" aria-live="polite"></div>
+              </div>
+            </div>
+            <p class="tc-sub">Servizio gratuito basato sul protocollo aperto OpenTimestamps. Il file non viene caricato da nessuna parte. Ha valore di prova tecnica di esistenza; per un valore legale servono gli strumenti previsti dalla normativa (per esempio la marca temporale qualificata eIDAS).</p></section><section class="tcx-panel" id="tcp-guida" role="tabpanel" aria-labelledby="tct-guida" hidden><h3 class="tc-h3">Come funziona</h3><svg class="tc-diagram" viewBox="0 0 800 330" role="img" aria-label="Blocco"><path class="tcd-arrow" d="M240,150 C270,150 370,68 410,68"/><path class="tcd-arrow" d="M510,150 C540,150 640,68 680,68"/><g class="tcd-block" style="animation-delay:0.0s">
+            <rect x="20" y="20" width="220" height="150" rx="8"/>
+            <text x="34" y="44" class="tcd-title">Blocco 979.723</text>
+            <text x="34" y="72" class="tcd-k">hash precedente</text><rect x="140" y="60" width="86" height="16" rx="3" class="tcd-prev"/>
+            <text x="34" y="100" class="tcd-k">Merkle root</text><rect x="140" y="88" width="86" height="16" rx="3" class="tcd-mr"/>
+            <text x="34" y="128" class="tcd-k">nonce</text><text x="140" y="128" class="tcd-v">2.994.987.985</text>
+            <text x="34" y="156" class="tcd-hash">hash: 000000…a91f</text>
+        </g><g class="tcd-block" style="animation-delay:0.25s">
+            <rect x="290" y="20" width="220" height="150" rx="8"/>
+            <text x="304" y="44" class="tcd-title">Blocco 979.724</text>
+            <text x="304" y="72" class="tcd-k">hash precedente</text><rect x="410" y="60" width="86" height="16" rx="3" class="tcd-prev"/>
+            <text x="304" y="100" class="tcd-k">Merkle root</text><rect x="410" y="88" width="86" height="16" rx="3" class="tcd-mr"/>
+            <text x="304" y="128" class="tcd-k">nonce</text><text x="410" y="128" class="tcd-v">2.994.980.214</text>
+            <text x="304" y="156" class="tcd-hash">hash: 000000…7c2e</text>
+        </g><g class="tcd-block" style="animation-delay:0.5s">
+            <rect x="560" y="20" width="220" height="150" rx="8"/>
+            <text x="574" y="44" class="tcd-title">Blocco 979.725</text>
+            <text x="574" y="72" class="tcd-k">hash precedente</text><rect x="680" y="60" width="86" height="16" rx="3" class="tcd-prev"/>
+            <text x="574" y="100" class="tcd-k">Merkle root</text><rect x="680" y="88" width="86" height="16" rx="3" class="tcd-mr"/>
+            <text x="574" y="128" class="tcd-k">nonce</text><text x="680" y="128" class="tcd-v">2.994.972.443</text>
+            <text x="574" y="156" class="tcd-hash">hash: 000000…e4b0</text>
+        </g><g class="tcd-tree">
+        <path class="tcd-line" d="M400,104 L400,215 M400,215 L320,250 M400,215 L480,250 M320,265 L280,300 M320,265 L360,300 M480,265 L440,300 M480,265 L520,300"/>
+        <rect x="354" y="200" width="92" height="22" rx="4" class="tcd-mr"/><text x="400" y="215" class="tcd-c">Merkle root</text>
+        <rect x="288" y="248" width="64" height="20" rx="4"/><text x="320" y="262" class="tcd-c">H(1,2)</text>
+        <rect x="448" y="248" width="64" height="20" rx="4"/><text x="480" y="262" class="tcd-c">H(3,4)</text>
+        <rect x="258" y="298" width="44" height="20" rx="4" class="tcd-tx"/><text x="280" y="312" class="tcd-c">Tx 1</text><rect x="338" y="298" width="44" height="20" rx="4" class="tcd-tx"/><text x="360" y="312" class="tcd-c">Tx 2</text><rect x="418" y="298" width="44" height="20" rx="4" class="tcd-tx"/><text x="440" y="312" class="tcd-c">Tx 3</text><rect x="498" y="298" width="44" height="20" rx="4" class="tcd-tx"/><text x="520" y="312" class="tcd-c">Tx 4</text>
+    </g></svg><section class="page-section reveal ">
+            
+            <ol class="steps"><li class="step"><span class="step-num font-tech">01</span><h3 class="step-title font-title">Firma</h3><p>Chi spende bitcoin firma la transazione con la propria chiave privata. Tutti possono verificarla con la chiave pubblica, nessuno può falsificarla.</p></li><li class="step"><span class="step-num font-tech">02</span><h3 class="step-title font-title">Blocco</h3><p>I miner raccolgono le transazioni in un blocco e le riassumono in un unico hash, il Merkle root.</p></li><li class="step"><span class="step-num font-tech">03</span><h3 class="step-title font-title">Prova di lavoro</h3><p>Per aggiungere il blocco serve trovare un hash sotto una soglia: miliardi di miliardi di tentativi, che costano energia vera.</p></li><li class="step"><span class="step-num font-tech">04</span><h3 class="step-title font-title">Catena</h3><p>Ogni blocco contiene l'hash del precedente. Cambiare un dato del passato vorrebbe dire rifare tutto il lavoro di tutti i blocchi successivi.</p></li></ol>
+        </section>
+            <h3 class="tc-h3">Dati incisi nella timechain</h3><div class="page-prose"><p>Oltre ai pagamenti, la timechain conserva anche dati arbitrari, per sempre. Il primo è nel blocco 0, il 3 gennaio 2009: Satoshi Nakamoto vi incise il titolo di un giornale, a garanzia della data.</p><blockquote class="tc-quote">The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</blockquote><p>Da allora i metodi si sono evoluti. Nella transazione <strong>coinbase</strong> i miner lasciano ancora oggi brevi messaggi (li vedi nell'analisi dei blocchi qui sopra). Con <strong>OP_RETURN</strong> un'uscita contiene solo dati e non è spendibile: per anni le regole standard dei nodi l'hanno limitata a 80 byte, poi Bitcoin Core 30 (2025) ha ampliato il limite predefinito, tra molte discussioni. Con <strong>SegWit</strong> (2017) e <strong>Taproot</strong> (2021) i dati possono stare nella parte "testimone" della transazione, che pesa meno: dal 2023 il protocollo <strong>Ordinals</strong> la usa per incidere immagini, testi e codice, fino ai circa 4 MB di un intero blocco.</p><p>È la stessa idea della marca temporale notarile: un'impronta registrata in un luogo che nessuno può modificare dimostra che un documento esisteva in quel momento. Non mostriamo una galleria automatica delle immagini incise: chiunque può scrivere nella timechain qualsiasi contenuto, e un sito professionale non pubblica ciò che non può controllare.</p></div></section></div>
+            <div class="tcx-foot font-tech">mainnet · mempool.space API · OpenTimestamps · SHA-256 · secp256k1 · <a href="https://github.com/dagre76/timechain-console" target="_blank" rel="noopener">GitHub</a></div>
+          </div>
+</main>
+<footer>MIT License · © 2026 David Greco, <a href="https://www.studiogrecoingegneria.it/">Studio Greco Ingegneria</a></footer>
+<script src="../timechain-crypto.js"></script>
+<script src="../timechain-ots.js"></script>
+<script src="../timechain.js"></script>
+</body>
+</html>
