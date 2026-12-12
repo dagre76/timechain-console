@@ -31,7 +31,7 @@
         avg: 'Tempo medio tra i blocchi', avgSub: 'ultimi 10 blocchi · obiettivo 10 minuti', min: 'min',
         wif: 'Chiave privata in formato WIF (testnet)', xonly: 'Chiave pubblica x-only (32 byte, BIP340)', tweak: 'Chiave Taproot = P + H(TapTweak, P)·G', p2tr: 'Indirizzo Taproot bech32m (testnet)',
         signedS: 'Firma di Schnorr (64 byte: R, s):', offline: 'Non collegato', online: 'Mainnet',
-        seal: { hashing: 'Calcolo dell\'impronta…', fp: 'Impronta SHA-256 del documento:', sending: 'Invio ai calendari OpenTimestamps…', fail: 'Nessun calendario ha risposto. Riprova tra poco.', done: n => `✓ Impronta registrata da ${n} calendari. Sarà ancorata in un blocco Bitcoin entro qualche ora.`, dl: 'Scarica la ricevuta .ots', keep: 'Conserva la ricevuta insieme al documento: con entrambi puoi verificarlo qui, su opentimestamps.org o con il client ufficiale, anche tra cent\'anni.', badOts: 'Questo file non è una ricevuta .ots valida.', mismatch: '✗ La ricevuta non corrisponde a questo documento: il file è stato modificato o è un altro.', match: '✓ La ricevuta corrisponde al documento.', checking: 'Interrogazione dei calendari e della timechain…', pending: 'In attesa di conferma: il calendario non ha ancora ancorato l\'impronta in un blocco. Riprova tra qualche ora.', proven: (h, d) => `✓ Il documento esisteva già il <b>${d}</b>: la sua impronta è nel blocco <b>${h}</b> della timechain di Bitcoin.`, merkle: 'Merkle root del blocco, verificata ora:', updated: 'Scarica la ricevuta aggiornata (.ots)', btcFail: 'La prova punta a un blocco ma il Merkle root non coincide: ricevuta non valida.' }, msgHash: 'SHA-256 del messaggio, cioè ciò che viene firmato:', live: 'In diretta: aggiornamento ogni minuto',
+        seal: { hashing: 'Calcolo dell\'impronta…', fp: 'Impronta SHA-256 del documento:', sending: 'Invio ai calendari OpenTimestamps…', fail: 'Nessun calendario ha risposto. Riprova tra poco.', done: n => `✓ Impronta registrata da ${n} calendari. Sarà ancorata in un blocco della timechain entro qualche ora.`, dl: 'Scarica la ricevuta .ots', keep: 'Conserva la ricevuta insieme al documento: con entrambi puoi verificarlo qui, su opentimestamps.org o con il client ufficiale, anche tra cent\'anni.', badOts: 'Questo file non è una ricevuta .ots valida.', mismatch: '✗ La ricevuta non corrisponde a questo documento: il file è stato modificato o è un altro.', match: '✓ La ricevuta corrisponde al documento.', checking: 'Interrogazione dei calendari e della timechain…', pending: 'In attesa di conferma: il calendario non ha ancora ancorato l\'impronta in un blocco. Riprova tra qualche ora.', proven: (h, d) => `✓ Il documento esisteva già il <b>${d}</b>: la sua impronta è nel blocco <b>${h}</b> della timechain.`, merkle: 'Merkle root del blocco, verificata ora:', updated: 'Scarica la ricevuta aggiornata (.ots)', btcFail: 'La prova punta a un blocco ma il Merkle root non coincide: ricevuta non valida.' }, msgHash: 'SHA-256 del messaggio, cioè ciò che viene firmato:', live: 'In diretta: aggiornamento ogni minuto',
         pools: 'Chi ha trovato i blocchi (ultima settimana)', others: 'Altri',
         an: {
             title: h => `Analisi del blocco ${nf(h)}`, header: 'L\'intestazione: 80 byte che riassumono tutto il blocco',
@@ -54,7 +54,7 @@
         signed: 'Firma ECDSA (r, s):', valid: '✓ Firma valida per questo messaggio e questa chiave pubblica',
         invalid: '✗ Firma non valida: il messaggio è cambiato dopo la firma', needKey: 'Genera prima una chiave.',
         mining: (n, r) => `${nf(n)} tentativi · ${nf(r)} hash/s`, found: (n, s) => `Trovato dopo <b>${nf(n)}</b> tentativi in ${nf(s, 1)} s.`,
-        compare: (rate, net, yrs) => `Il tuo browser fa circa <b>${nf(rate)}</b> hash al secondo. La rete Bitcoin ne fa <b>${net}</b>. Al tuo ritmo, per trovare un blocco vero servirebbero circa <b>${yrs}</b> anni.`,
+        compare: (rate, net, yrs) => `Il tuo browser fa circa <b>${nf(rate)}</b> hash al secondo. L'intera rete ne fa <b>${net}</b>. Al tuo ritmo, per trovare un blocco vero servirebbero circa <b>${yrs}</b> anni.`,
         compareNoNet: 'Collegati alla rete qui sopra per il confronto con i miner veri.',
         stop: 'Ferma', start: 'Inizia a minare', expected: z => `Tentativi attesi in media: ${nf(16 ** z)}`
     } : {
@@ -75,7 +75,7 @@
         avg: 'Average time between blocks', avgSub: 'last 10 blocks · target 10 minutes', min: 'min',
         wif: 'Private key in WIF format (testnet)', xonly: 'x-only public key (32 bytes, BIP340)', tweak: 'Taproot key = P + H(TapTweak, P)·G', p2tr: 'Taproot bech32m address (testnet)',
         signedS: 'Schnorr signature (64 bytes: R, s):', offline: 'Offline', online: 'Mainnet',
-        seal: { hashing: 'Computing the fingerprint…', fp: 'SHA-256 fingerprint of the document:', sending: 'Sending to the OpenTimestamps calendars…', fail: 'No calendar answered. Please try again shortly.', done: n => `✓ Fingerprint recorded by ${n} calendars. It will be anchored in a Bitcoin block within a few hours.`, dl: 'Download the .ots receipt', keep: 'Keep the receipt with the document: with both you can verify it here, on opentimestamps.org or with the official client, even a hundred years from now.', badOts: 'This file is not a valid .ots receipt.', mismatch: '✗ The receipt does not match this document: the file was modified or is a different one.', match: '✓ The receipt matches the document.', checking: 'Querying the calendars and the timechain…', pending: 'Awaiting confirmation: the calendar has not anchored the fingerprint in a block yet. Try again in a few hours.', proven: (h, d) => `✓ The document already existed on <b>${d}</b>: its fingerprint is in block <b>${h}</b> of the Bitcoin timechain.`, merkle: 'Block Merkle root, verified now:', updated: 'Download the updated receipt (.ots)', btcFail: 'The proof points to a block but the Merkle root does not match: invalid receipt.' }, msgHash: 'SHA-256 of the message, which is what gets signed:', live: 'Live: refreshed every minute',
+        seal: { hashing: 'Computing the fingerprint…', fp: 'SHA-256 fingerprint of the document:', sending: 'Sending to the OpenTimestamps calendars…', fail: 'No calendar answered. Please try again shortly.', done: n => `✓ Fingerprint recorded by ${n} calendars. It will be anchored in a timechain block within a few hours.`, dl: 'Download the .ots receipt', keep: 'Keep the receipt with the document: with both you can verify it here, on opentimestamps.org or with the official client, even a hundred years from now.', badOts: 'This file is not a valid .ots receipt.', mismatch: '✗ The receipt does not match this document: the file was modified or is a different one.', match: '✓ The receipt matches the document.', checking: 'Querying the calendars and the timechain…', pending: 'Awaiting confirmation: the calendar has not anchored the fingerprint in a block yet. Try again in a few hours.', proven: (h, d) => `✓ The document already existed on <b>${d}</b>: its fingerprint is in block <b>${h}</b> of the timechain.`, merkle: 'Block Merkle root, verified now:', updated: 'Download the updated receipt (.ots)', btcFail: 'The proof points to a block but the Merkle root does not match: invalid receipt.' }, msgHash: 'SHA-256 of the message, which is what gets signed:', live: 'Live: refreshed every minute',
         pools: 'Who found the blocks (last week)', others: 'Others',
         an: {
             title: h => `Analysis of block ${nf(h)}`, header: 'The header: 80 bytes that summarise the whole block',
@@ -98,7 +98,7 @@
         signed: 'ECDSA signature (r, s):', valid: '✓ Valid signature for this message and this public key',
         invalid: '✗ Invalid signature: the message changed after signing', needKey: 'Generate a key first.',
         mining: (n, r) => `${nf(n)} attempts · ${nf(r)} hashes/s`, found: (n, s) => `Found after <b>${nf(n)}</b> attempts in ${nf(s, 1)} s.`,
-        compare: (rate, net, yrs) => `Your browser makes about <b>${nf(rate)}</b> hashes per second. The Bitcoin network makes <b>${net}</b>. At your pace, finding a real block would take about <b>${yrs}</b> years.`,
+        compare: (rate, net, yrs) => `Your browser makes about <b>${nf(rate)}</b> hashes per second. The whole network makes <b>${net}</b>. At your pace, finding a real block would take about <b>${yrs}</b> years.`,
         compareNoNet: 'Connect to the network above to compare with real miners.',
         stop: 'Stop', start: 'Start mining', expected: z => `Expected attempts on average: ${nf(16 ** z)}`
     };
@@ -108,13 +108,14 @@
     // 0. Explanations shown on hover, focus or tap ("?" buttons and tabs)
     // ===================================================================
     const TIPS = it ? {
-        tab_rete: 'Lo stato della rete Bitcoin in questo momento: quanti blocchi esistono, quanta potenza di calcolo la protegge, quante transazioni aspettano di essere confermate.',
+        tab_ispeziona: 'Cerca una transazione, un indirizzo o un blocco e verificalo in modo indipendente, passo per passo.',
+        tab_rete: 'Lo stato della rete in questo momento: quanti blocchi esistono, quanta potenza di calcolo la protegge, quante transazioni aspettano di essere confermate.',
         tab_blocchi: 'Gli ultimi blocchi della timechain e quelli in preparazione. Cliccando un blocco, il tuo browser ne ricalcola l\'impronta e verifica che sia autentico.',
-        tab_crypto: 'La crittografia che rende Bitcoin sicuro: impronte digitali (hash), chiavi private e pubbliche, firme digitali. Tutto calcolato nel tuo browser.',
+        tab_crypto: 'La crittografia che rende sicura la timechain: impronte digitali (hash), chiavi private e pubbliche, firme digitali. Tutto calcolato nel tuo browser.',
         tab_mining: 'Simula il lavoro dei miner: cercare per tentativi il numero (nonce) che rende valido un blocco.',
-        tab_sigillo: 'Marca temporale dei documenti: dimostra che un file esisteva in una certa data, registrandone l\'impronta nella timechain di Bitcoin.',
+        tab_sigillo: 'Marca temporale dei documenti: dimostra che un file esisteva in una certa data, registrandone l\'impronta nella timechain.',
         tab_guida: 'Come funziona la timechain, con un disegno e una spiegazione passo passo.',
-        status: 'Indica se l\'app è collegata alla rete Bitcoin. Mainnet è la rete principale, quella reale; il numero è l\'ultimo blocco ricevuto.',
+        status: 'Indica se l\'app è collegata alla rete. Mainnet è la rete principale, quella reale; il numero è l\'ultimo blocco ricevuto.',
         connect: 'Scarica i dati pubblici della rete dal servizio mempool.space e li aggiorna ogni minuto. Prima del clic l\'app non contatta nessun servizio esterno.',
         timechain: 'Timechain è il nome che Satoshi Nakamoto dava a quella che oggi tutti chiamano blockchain: un registro pubblico fatto di blocchi in ordine di tempo, ognuno legato al precedente dalla sua impronta crittografica. Cambiare un dato del passato renderebbe invalidi tutti i blocchi successivi.',
         st_height: 'Quanti blocchi sono stati aggiunti alla catena dal primo, il 3 gennaio 2009. Cresce di uno circa ogni dieci minuti.',
@@ -147,20 +148,21 @@
         k_xonly: 'Con Taproot la chiave pubblica si scrive con la sola coordinata x del punto: 32 byte invece di 33.',
         k_tweak: 'La chiave Taproot finale: la chiave pubblica "ritoccata" in modo da poter nascondere, se servono, condizioni di spesa alternative.',
         k_p2tr: 'Indirizzo Taproot (formato bech32m), il tipo più moderno. Inizia con tb1p perché è un indirizzo di test.',
-        alg: 'Due algoritmi di firma: ECDSA, usato da Bitcoin dal 2009, e Schnorr, arrivato con Taproot nel 2021: più semplice da dimostrare sicuro, più compatto e combinabile tra più firmatari.',
+        alg: 'Due algoritmi di firma: ECDSA, usato dalla rete dal 2009, e Schnorr, arrivato con Taproot nel 2021: più semplice da dimostrare sicuro, più compatto e combinabile tra più firmatari.',
         sign: 'La firma dimostra che chi possiede la chiave privata ha approvato esattamente questo messaggio. Cambia una lettera e la verifica fallisce.',
         mine: 'Il mining è una gara di tentativi: si cambia il nonce finché l\'impronta del blocco non comincia con abbastanza zeri. Non si può prevedere, solo provare.',
-        seal: 'Il browser calcola l\'impronta del documento e la fa registrare in un blocco Bitcoin tramite i calendari pubblici OpenTimestamps. Il documento resta sul tuo computer.',
+        seal: 'Il browser calcola l\'impronta del documento e la fa registrare in un blocco della timechain tramite i calendari pubblici OpenTimestamps. Il documento resta sul tuo computer.',
         verify: 'Con il documento e la ricevuta .ots l\'app rifà i calcoli dall\'impronta del file fino al blocco Bitcoin che la contiene, e controlla quel blocco sulla rete.',
-        ots: 'La ricevuta OpenTimestamps: contiene i passaggi matematici che collegano l\'impronta del tuo file a un blocco Bitcoin. Va conservata insieme al file.'
+        ots: 'La ricevuta OpenTimestamps: contiene i passaggi matematici che collegano l\'impronta del tuo file a un blocco della timechain. Va conservata insieme al file.'
     } : {
-        tab_rete: 'The state of the Bitcoin network right now: how many blocks exist, how much computing power protects it, how many transactions are waiting to be confirmed.',
+        tab_ispeziona: 'Look up a transaction, an address or a block and verify it independently, step by step.',
+        tab_rete: 'The state of the network right now: how many blocks exist, how much computing power protects it, how many transactions are waiting to be confirmed.',
         tab_blocchi: 'The latest blocks of the timechain and those being assembled. Click a block and your browser recomputes its fingerprint to check that it is authentic.',
-        tab_crypto: 'The cryptography that makes Bitcoin secure: digital fingerprints (hashes), private and public keys, digital signatures. All computed in your browser.',
+        tab_crypto: 'The cryptography that makes the timechain secure: digital fingerprints (hashes), private and public keys, digital signatures. All computed in your browser.',
         tab_mining: 'Simulates the miners\' work: searching by trial and error for the number (nonce) that makes a block valid.',
-        tab_sigillo: 'Document timestamping: proves that a file existed on a given date by recording its fingerprint in the Bitcoin timechain.',
+        tab_sigillo: 'Document timestamping: proves that a file existed on a given date by recording its fingerprint in the timechain.',
         tab_guida: 'How the timechain works, with a drawing and a step-by-step explanation.',
-        status: 'Shows whether the app is connected to the Bitcoin network. Mainnet is the main, real network; the number is the latest block received.',
+        status: 'Shows whether the app is connected to the network. Mainnet is the main, real network; the number is the latest block received.',
         connect: 'Downloads the public network data from mempool.space and refreshes them every minute. Before the click the app contacts no outside service.',
         timechain: 'Timechain is the name Satoshi Nakamoto gave to what everyone now calls the blockchain: a public ledger of blocks in time order, each tied to the previous one by its cryptographic fingerprint. Changing past data would invalidate every block that followed.',
         st_height: 'How many blocks have been added to the chain since the first one, on 3 January 2009. It grows by one roughly every ten minutes.',
@@ -193,12 +195,12 @@
         k_xonly: 'With Taproot the public key is written with only the x coordinate of the point: 32 bytes instead of 33.',
         k_tweak: 'The final Taproot key: the public key "tweaked" so that alternative spending conditions can be hidden inside it if needed.',
         k_p2tr: 'Taproot address (bech32m format), the most modern type. It starts with tb1p because it is a test address.',
-        alg: 'Two signature algorithms: ECDSA, used by Bitcoin since 2009, and Schnorr, which arrived with Taproot in 2021: simpler to prove secure, more compact and combinable across several signers.',
+        alg: 'Two signature algorithms: ECDSA, used by the network since 2009, and Schnorr, which arrived with Taproot in 2021: simpler to prove secure, more compact and combinable across several signers.',
         sign: 'The signature proves that whoever holds the private key approved exactly this message. Change one letter and verification fails.',
         mine: 'Mining is a contest of attempts: you change the nonce until the block\'s fingerprint starts with enough zeros. It cannot be predicted, only tried.',
-        seal: 'The browser computes the document\'s fingerprint and has it recorded in a Bitcoin block through the public OpenTimestamps calendars. The document stays on your computer.',
-        verify: 'With the document and the .ots receipt the app redoes the calculations from the file\'s fingerprint up to the Bitcoin block that contains it, and checks that block on the network.',
-        ots: 'The OpenTimestamps receipt: it holds the mathematical steps linking your file\'s fingerprint to a Bitcoin block. Keep it together with the file.'
+        seal: 'The browser computes the document\'s fingerprint and has it recorded in a timechain block through the public OpenTimestamps calendars. The document stays on your computer.',
+        verify: 'With the document and the .ots receipt the app redoes the calculations from the file\'s fingerprint up to the timechain block that contains it, and checks that block on the network.',
+        ots: 'The OpenTimestamps receipt: it holds the mathematical steps linking your file\'s fingerprint to a timechain block. Keep it together with the file.'
     };
     const q = (k) => `<button type="button" class="tc-q" data-tip="${k}" aria-label="${it ? 'Spiegazione' : 'Explanation'}">?</button>`;
     const tipBox = document.createElement('div');
